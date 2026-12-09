@@ -17,10 +17,10 @@ All values live in `:root` as CSS custom properties. **Never hard-code colors, s
 ```css
 :root {
   /* Dark mode (default) */
-  --color-bg: #06080c;
+  --color-bg: #04060a;
   --color-bg-elevated: #0c1016;
   --color-bg-subtle: #10161e;
-  --color-bg-glass: rgba(12, 16, 22, 0.85);
+  --color-bg-glass: rgba(9, 12, 17, 0.9);
   --color-bg-glass-strong: rgba(12, 16, 22, 0.95);
   --color-border: #1a2230;
   --color-border-strong: #243044;
@@ -34,7 +34,7 @@ All values live in `:root` as CSS custom properties. **Never hard-code colors, s
   --color-brand: #00e5ff;        /* Electric cyan — main accent */
   --color-brand-dim: #00b8cc;
   --color-brand-hover: #33ebff;
-  --color-brand-light: rgba(0, 229, 255, 0.08);
+  --color-brand-light: rgba(0, 229, 255, 0.05);
   --color-brand-glow: rgba(0, 229, 255, 0.25);
 
   --color-success: #10e07a;
@@ -204,7 +204,7 @@ body {
   background: var(--color-bg);
   min-height: 100vh;
   background-image:
-    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(0, 229, 255, 0.025), transparent),
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(0, 229, 255, 0.015), transparent),
     radial-gradient(ellipse 40% 60% at 100% 100%, rgba(199, 146, 254, 0.015), transparent);
 }
 
@@ -293,7 +293,7 @@ body {
   backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
   border: 1px solid var(--color-border-glass);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255,255,255,0.03);
   overflow: hidden;
   transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth),
@@ -338,7 +338,7 @@ body {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   padding: var(--space-2) var(--space-5); font-family: var(--font-body);
   font-size: var(--text-sm); font-weight: 500; line-height: 1;
-  border: none; border-radius: var(--radius-full); cursor: pointer;
+  border: none; border-radius: var(--radius-sm); cursor: pointer;
   transition: transform var(--transition-instant), box-shadow var(--transition-fast),
               background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
   text-decoration: none; white-space: nowrap; will-change: transform, box-shadow;
@@ -354,12 +354,13 @@ body {
 .btn:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-dim) 100%);
-  color: #000;
-  box-shadow: 0 2px 8px rgba(0,229,255,0.2), 0 0 0 1px rgba(0,229,255,0.1);
+  background: var(--color-brand-light); color: var(--color-brand);
+  border: 1px solid rgba(0,229,255,0.45);
+  box-shadow: 0 0 20px rgba(0,229,255,0.12);
 }
 .btn-primary:hover {
-  box-shadow: 0 4px 16px rgba(0,229,255,0.3), 0 0 0 1px rgba(0,229,255,0.2), 0 0 32px rgba(0,229,255,0.15);
+  background: rgba(0,229,255,0.1); border-color: var(--color-brand);
+  box-shadow: 0 0 24px rgba(0,229,255,0.2);
   transform: translateY(-2px);
 }
 .btn-secondary {
@@ -435,8 +436,8 @@ body {
   display: flex; align-items: center; justify-content: center;
   width: 48px; height: 48px; border-radius: var(--radius-md);
   font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700;
-  color: #000; background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-dim) 100%);
-  flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,229,255,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  color: var(--color-brand); background: var(--color-brand-light); border: 1px solid rgba(0,229,255,0.45);
+  flex-shrink: 0; box-shadow: 0 0 16px rgba(0,229,255,0.12);
 }
 .list-item.inactive { opacity: 0.5; border-color: var(--color-danger-light); background: linear-gradient(135deg, var(--color-danger-light) 0%, var(--color-bg-subtle) 100%); }
 .list-item.inactive .list-badge { background: linear-gradient(135deg, var(--color-danger) 0%, #c00 100%); }
@@ -632,6 +633,8 @@ Note: `escapeHtml` is required whenever user text ends up in `innerHTML`.
 - `box-shadow` only through the shadow tokens
 - Don't nest more than two levels of cards
 - Use the pixel radius tokens for `border-radius`, not `rem`, to keep edges crisp
+- Never fill large areas with cyan (buttons, badges, number tiles): use it as a thin line, text or glow only
+- Buttons are never pills: 8px (`--radius-sm`), large containers 16px
 
 ---
 
